@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/output.css">
+  <title>Quiz-Game-Tailwindcss</title>
+</head>
+
+<body class="min-h-screen bg-navy text-[#F8F9FA] overflow-hidden font-inter">
+  <!-- ── START SCREEN ─────────────────────────────────── -->
+  <div class="screen active" id="screen-start">
+    <div
+      class="fixed w-[400px] h-[400px] rounded-full blur-[80px] bg-indigo/[.18] -top-24 -left-24 pointer-events-none z-0">
+    </div>
+    <div
+      class="fixed w-[300px] h-[300px] rounded-full blur-[80px] bg-cyan/[.12] -bottom-14 -right-14 pointer-events-none z-0">
+    </div>
+    <div
+      class="relative z-10 w-full max-w-[440px] bg-surface border border-white/[.08] rounded-3xl px-10 pt-12 pb-10 text-center">
+      <span
+        class="inline-block bg-indigo/20 text-cyan border border-cyan/30 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-widest uppercase mb-5">10
+        Questions</span>
+      <h1 class="font-syne font-extrabold text-[64px] leading-none mb-4 text-[#F8F9FA]">Quiz<br><span
+          class="grad-title">Time</span> </h1>
+      <p class="text-slate text-[15px] leading-relaxed mb-8">Test your knowledge across science, geography, history and
+        culture. How many can you get right?</p>
+      <div class="flex items-center bg-white/[.04] border border-white/[.08] rounded-xl py-4 mb-7">
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <span class="font-syne font-bold text-[22px] text-[#F8F9FA]">10</span>
+          <span class="text-[11px] font-medium text-slate uppercase tracking-wide">Questions</span>
+        </div>
+        <div class="w-px h-9 bg-white/[.08]"></div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <span class="font-syne font-bold text-[22px] text-[#F8F9FA]">15s</span>
+          <span class="text-[11px] font-medium text-slate uppercase tracking-wide">Per question</span>
+        </div>
+        <div class="w-px h-9 bg-white/[.08]"></div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <span class="font-syne font-bold text-[22px] text-[#F8F9FA]">10</span>
+          <span class="text-[11px] font-medium text-slate uppercase tracking-wide">Max score</span>
+        </div>
+      </div>
+
+      <button id="start-btn" class="grad-btn w-full py-4 rounded-xl text-white font-semibold text-base cursor-pointer border-0
+               shadow-[0_4px_24px_rgba(67,97,238,0.35)] hover:opacity-90 hover:-translate-y-px active:translate-y-0
+               transition-all duration-200">
+        Start Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- ── QUIZ SCREEN ──────────────────────────────────── -->
+  <div class="screen" id="screen-quiz">
+
+    <!-- Glow -->
+    <div
+      class="fixed w-[500px] h-[500px] rounded-full blur-[80px] bg-indigo/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0">
+    </div>
+
+    <div class="relative z-10 w-full max-w-[600px] flex flex-col">
+
+      <!-- Header -->
+      <header class="flex items-center justify-between mb-3">
+        <div class="font-syne font-bold text-lg">
+          <span id="current-question">1</span>
+          <span class="text-slate mx-0.5">/</span>
+          <span id="total-questions" class="text-slate">10</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-indigo/15 border border-indigo/30 rounded-full px-3.5 py-1.5
+                    font-syne font-bold text-base text-cyan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span id="score">0</span>
+        </div>
+      </header>
+
+      <!-- Timer -->
+      <div class="h-1.5 bg-white/[.07] rounded-full overflow-hidden mb-7">
+        <div class="timer-bar" id="timer-bar"></div>
+      </div>
+
+      <!-- Question -->
+      <main class="mb-6">
+        <div id="category-label"
+          class="inline-block text-[11px] font-semibold tracking-[.1em] uppercase text-cyan/80 mb-3">
+          Science
+        </div>
+        <h2 id="question-text" class="font-syne font-bold text-[26px] leading-snug text-[#F8F9FA] min-h-[70px]">
+          Question goes here
+        </h2>
+      </main>
+
+      <!-- Options — injected by JS -->
+      <div id="options-grid" class="grid grid-cols-2 gap-3 mb-4"></div>
+
+      <!-- Feedback -->
+      <div id="feedback-bar" class="feedback-bar flex items-center justify-center gap-2.5 py-3.5 rounded-xl
+               font-semibold text-[15px] bg-correct/15 border border-correct/30 text-correct">
+        <span id="feedback-icon" class="text-lg">✓</span>
+        <span id="feedback-text">Correct!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RESULTS SCREEN ───────────────────────────────── -->
+  <div class="screen" id="screen-results">
+
+    <!-- Glows -->
+    <div
+      class="fixed w-[400px] h-[400px] rounded-full blur-[80px] bg-indigo/[.18] -top-24 -left-24 pointer-events-none z-0">
+    </div>
+    <div
+      class="fixed w-[300px] h-[300px] rounded-full blur-[80px] bg-correct/10 -bottom-10 left-1/2 -translate-x-1/2 pointer-events-none z-0">
+    </div>
+
+    <div
+      class="relative z-10 w-full max-w-[440px] bg-surface border border-white/[.08] rounded-3xl px-10 pt-12 pb-10 text-center">
+
+      <span id="results-icon" class="block text-[56px] mb-4">🏆</span>
+
+      <h2 id="results-title" class="font-syne font-extrabold text-[40px] grad-result mb-2">Excellent!</h2>
+      <p id="results-subtitle" class="text-slate text-[15px] mb-7">You really know your stuff.</p>
+
+      <!-- Score -->
+      <div class="mb-7">
+        <span id="final-score" class="font-syne font-extrabold text-[80px] leading-none grad-score">0</span>
+        <span class="font-syne font-bold text-[28px] text-slate ml-1">/ 10</span>
+      </div>
+
+      <!-- Breakdown -->
+      <div class="flex bg-white/[.04] border border-white/[.08] rounded-xl py-4 mb-7">
+        <div class="flex-1 flex flex-col items-center gap-1 border-r border-white/[.08]">
+          <span id="correct-count" class="font-syne font-bold text-[22px] text-correct">0</span>
+          <label class="text-[11px] font-medium text-slate uppercase tracking-widest">Correct</label>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1 border-r border-white/[.08]">
+          <span id="wrong-count" class="font-syne font-bold text-[22px] text-wrong">0</span>
+          <label class="text-[11px] font-medium text-slate uppercase tracking-widest">Wrong</label>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <span id="accuracy" class="font-syne font-bold text-[22px] text-cyan">0%</span>
+          <label class="text-[11px] font-medium text-slate uppercase tracking-widest">Accuracy</label>
+        </div>
+      </div>
+
+      <button id="restart-btn" class="grad-btn w-full py-4 rounded-xl text-white font-semibold text-base cursor-pointer border-0
+               shadow-[0_4px_24px_rgba(67,97,238,0.35)] hover:opacity-90 hover:-translate-y-px active:translate-y-0
+               transition-all duration-200">
+        Play Again
+      </button>
+    </div>
+  </div>
+  <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/quiz.js" defer></script>
+</body>
+
+</html>

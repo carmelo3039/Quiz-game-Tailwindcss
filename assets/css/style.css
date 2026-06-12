@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-syne: "Syne", "sans-serif";
+  --font-inter: "Inter", "sans-serif";
+
+  --color-navy: #0D1B2A;
+  --color-surface: #162032;
+  --color-indigo: #4361EE;
+  --color-cyan: #4CC9F0;
+  --color-slate: #8B9BAE;
+  --color-correct: #2ECC71;
+  --color-wrong: #E74C3C;
+  --color-warn: #F39C12;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    font-family: var(--font-inter);
+  }
+}
+
+@layer components {
+  .screen {
+    @apply fixed inset-0 flex items-center justify-center p-6 opacity-0 pointer-events-none transition-opacity duration-300 z-20;
+  }
+
+  .screen.active {
+    @apply opacity-100 pointer-events-auto;
+  }
+
+  .grad-title {
+    background: linear-gradient(135deg, var(--color-indigo), var(--color-cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .grad-result {
+    background: linear-gradient(135deg, var(--color-indigo), var(--color-correct));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .grad-score {
+    background: linear-gradient(135deg, var(--color-cyan), var(--color-indigo));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .grad-btn {
+    background: linear-gradient(135deg, var(--color-indigo), #3a56d4);
+  }
+
+  .timer-bar {
+    @apply h-full rounded-full transition-[width] duration-1000 ease-linear;
+    width: 100%;
+    background: linear-gradient(90deg, var(--color-indigo), var(--color-cyan));
+  }
+
+  .timer-bar.warn {
+    background: linear-gradient(90deg, var(--color-warn), #e67e22);
+  }
+
+  .timer-bar.critical {
+    background: linear-gradient(90deg, var(--color-wrong), #c0392b);
+  }
+
+  .feedback-bar {
+    @apply opacity-0 translate-y-2 pointer-events-none transition-all duration-300;
+  }
+
+  .feedback-bar.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .feedback-bar.is-correct {
+    @apply bg-correct/15 border border-correct/30 text-correct;
+  }
+
+  .feedback-bar.is-wrong {
+    @apply bg-wrong/15 border border-wrong/30 text-wrong;
+  }
+
+  .option-btn {
+    @apply bg-white/[.04] border border-white/[.08] rounded-xl px-4 py-4 text-left text-[15px] font-medium text-[#F8F9FA] cursor-pointer transition-all duration-200 hover:bg-white/[.08] hover:border-indigo/40 disabled:cursor-not-allowed;
+  }
+
+  .option-btn.selected-correct {
+    @apply bg-correct/20 border-correct/50 text-correct;
+  }
+
+  .option-btn.selected-wrong {
+    @apply bg-wrong/20 border-wrong/50 text-wrong;
+  }
+
+  .option-btn.reveal-correct {
+    @apply bg-correct/15 border-correct/40 text-correct;
+  }
+}
